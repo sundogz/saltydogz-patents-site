@@ -1,0 +1,8 @@
+{
+  // Salty Dogz Patent Co. live site (saltydogzpatents.com). Plain files, no code.
+  "name": "salty-patents-site",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./site" },
+  // lets a branch other than main make a private preview copy
+  "previews": {}
+}
