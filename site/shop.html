@@ -215,7 +215,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CK=['black','blue','green','red','purple','vintage'];const img=p=>`img/s/${p.id}.webp`;const op=(c,p)=>`object-position:${CK.indexOf(c)*20}% 0${p&&p.o=='w'?';aspect-ratio:764/600;height:auto;width:100%':''}`;
 const cname=k=>COL.find(c=>c[0]===k)[1];
 const yr=p=>p.f.slice(-4);
-const ALL=/shop\.html$/.test(location.pathname);
+const ALL=/\/shop(\.html)?\/?$/.test(location.pathname);
 const FEAT=['lighthouse','ship-s-anchor','sailboat','fishing-reel','coffee-maker','beer-stein','golf-tee','tractor','typewriter','bicycle','telephone-stand','fire-hydrant'];
 if(ALL)document.documentElement.classList.add('allpage');
 let cat=ALL&&location.hash.length>1?decodeURIComponent(location.hash.slice(1)):'All',count=0;
