@@ -193,6 +193,8 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .rod::before{content:none}
 .rod::after{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;
  background:radial-gradient(circle at 38% 32%,#f0e2b0 0,#b39e66 22%,#6d5e38 58%,#2f2816 96%);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.drawers{position:relative}
+.drawers::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 55%,rgba(20,8,0,.38) 100%)}
 .drawer.blank{pointer-events:none}
 .drawer.blank .plate span{min-height:40px}
 @media (max-width:560px){
