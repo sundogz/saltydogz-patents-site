@@ -320,6 +320,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .gt:hover{opacity:1}
 .gt[aria-current=true]{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
 .gmain{position:relative;width:100%;align-self:start;aspect-ratio:1400/1105;overflow:hidden;background:#e7dcc3 url(img/body-paper.webp) center/500px auto;display:flex;align-items:center;justify-content:center}
+#pdMock{position:absolute;inset:0;width:100%;height:100%}.gt.gmk{background-size:cover;background-position:center;background-color:#e9e3d8}
 .gwall{position:absolute;inset:0;background-size:100% auto;background-repeat:no-repeat;transition:opacity .3s}
 .gwall[hidden]{display:block;opacity:0;pointer-events:none}
 #pdImg{height:86%;aspect-ratio:600/764;background-size:600% 100%;box-shadow:0 12px 28px rgba(30,22,10,.32);transition:background-position 0s,opacity .3s}
@@ -562,25 +563,95 @@ document.addEventListener('click',e=>{
  if(e.target.id==='reset'){st={q:'',c:'All',d:'',s:st.s,v:st.v};$('q').value='';$('dec').value='';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='All'));run();return}
 });
 
+/* ---- finished-product preview (same drawing as the robot's email: keep in step with worker.js MOCK) ---- */
+function sdMock(art, sx, sy, sw, sh, o) {
+  const W = o.W || 720, H = o.H || W, d = document.createElement('canvas'); d.width = W; d.height = H;
+  const x = d.getContext('2d');
+  const [a, b] = o.size.split('x').map(Number); let pw = Math.min(a, b), ph = Math.max(a, b); if (o.wide) [pw, ph] = [ph, pw];
+  const fin = o.fin || '', framed = /^(black|white|oak)$/.test(fin), hang = /^h/.test(fin), metal = fin === 'metal';
+  const fr = framed ? 0.75 : 0, hb = hang ? 0.7 : 0, hx = hang ? 0.35 : 0;
+  const tw = pw + 2 * fr + 2 * hx, th = ph + 2 * fr + 2 * hb + (hang ? 1.6 : 0);
+  const k = Math.min(W * 0.74 / tw, H * 0.80 / th), cx = W / 2, cy = H / 2 + (hang ? 0.8 * k : 0);
+  // wall
+  const g = x.createRadialGradient(cx, cy * 0.8, W * 0.1, cx, cy, W * 0.8); g.addColorStop(0, '#f1ede6'); g.addColorStop(1, '#ddd6cb');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const PW = pw * k, PH = ph * k, px = cx - PW / 2, py = cy - PH / 2, F = fr * k;
+  const shadow = (blur, dy, al) => { x.shadowColor = 'rgba(40,30,20,' + al + ')'; x.shadowBlur = blur; x.shadowOffsetY = dy; x.shadowOffsetX = 0; };
+  const noShadow = () => { x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; };
+  // paper, with the drawing fitted on it (the print maker adds the same paper margin on other sizes)
+  const paper = () => {
+    const t = document.createElement('canvas'); t.width = 2; t.height = 2; const tx = t.getContext('2d'); tx.drawImage(art, sx + 2, sy + 2, 2, 2, 0, 0, 2, 2);
+    const p = tx.getImageData(0, 0, 1, 1).data; x.fillStyle = 'rgb(' + p[0] + ',' + p[1] + ',' + p[2] + ')'; x.fillRect(px, py, PW, PH);
+    const s = Math.min(PW / sw, PH / sh), dw = sw * s, dh = sh * s; x.imageSmoothingQuality = 'high';
+    x.drawImage(art, sx, sy, sw, sh, px + (PW - dw) / 2, py + (PH - dh) / 2, dw, dh);
+  };
+  if (framed) {
+    const c = { black: ['#2a2826', '#141312', '#3a3835'], white: ['#f7f6f3', '#e4e1dc', '#ffffff'], oak: ['#b07a4a', '#8e5c33', '#c99464'] }[fin];
+    shadow(k * 1.2, k * 0.45, 0.35); x.fillStyle = c[0]; x.fillRect(px - F, py - F, PW + 2 * F, PH + 2 * F); noShadow();
+    if (fin === 'oak') { // wood grain
+      x.save(); x.beginPath(); x.rect(px - F, py - F, PW + 2 * F, PH + 2 * F); x.rect(px, py, PW, PH); x.clip('evenodd');
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 70; i++) { x.strokeStyle = 'rgba(90,50,20,' + (0.08 + rnd() * 0.14) + ')'; x.lineWidth = 0.6 + rnd() * 1.4; const yy = py - F + rnd() * (PH + 2 * F), xx = px - F + rnd() * (PW + 2 * F);
+        x.beginPath(); x.moveTo(px - F, yy); x.bezierCurveTo(px + PW * 0.3, yy + rnd() * 6 - 3, px + PW * 0.7, yy + rnd() * 6 - 3, px + PW + F, yy + rnd() * 4 - 2); x.stroke();
+        x.beginPath(); x.moveTo(xx, py - F); x.bezierCurveTo(xx + rnd() * 4 - 2, py + PH * 0.4, xx + rnd() * 4 - 2, py + PH * 0.6, xx + rnd() * 3 - 1.5, py + PH + F); x.stroke(); }
+      x.restore();
+    }
+    // bevels: light top and left, dark bottom and right, plus the inner lip
+    const bev = (pts, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) x.lineTo(pts[i], pts[i + 1]); x.closePath(); x.fill(); };
+    const L = px - F, T = py - F, R = px + PW + F, B = py + PH + F;
+    bev([L, T, R, T, px + PW, py, px, py], 'rgba(255,255,255,' + (fin === 'white' ? 0.5 : 0.12) + ')');
+    bev([L, T, px, py, px, py + PH, L, B], 'rgba(255,255,255,' + (fin === 'white' ? 0.3 : 0.06) + ')');
+    bev([R, T, R, B, px + PW, py + PH, px + PW, py], 'rgba(0,0,0,' + (fin === 'white' ? 0.06 : 0.18) + ')');
+    bev([L, B, R, B, px + PW, py + PH, px, py + PH], 'rgba(0,0,0,' + (fin === 'white' ? 0.09 : 0.25) + ')');
+    paper();
+    const ig = x.createLinearGradient(0, py, 0, py + k * 0.25); ig.addColorStop(0, 'rgba(0,0,0,.22)'); ig.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = ig; x.fillRect(px, py, PW, k * 0.25);
+    const il = x.createLinearGradient(px, 0, px + k * 0.18, 0); il.addColorStop(0, 'rgba(0,0,0,.14)'); il.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = il; x.fillRect(px, py, k * 0.18, PH);
+    const gl = x.createLinearGradient(px, py, px + PW, py + PH); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.04)'); x.fillStyle = gl; x.fillRect(px, py, PW, PH); // clear front
+  } else if (hang) {
+    shadow(k * 0.5, k * 0.18, 0.22); paper(); noShadow();
+    const wood = fin === 'hoak' ? ['#d9b48a', '#b98d5e'] : ['#f6f4f0', '#dedad3'], HB = hb * k, HX = hx * k;
+    x.strokeStyle = fin === 'hoak' ? '#7a6a58' : '#9c9488'; x.lineWidth = Math.max(1, k * 0.06); // cord
+    x.beginPath(); x.moveTo(px + PW * 0.12, py - HB / 2); x.quadraticCurveTo(cx, py - HB - 1.9 * k, px + PW * 0.88, py - HB / 2); x.stroke();
+    for (const yy of [py - HB * 0.55, py + PH - HB * 0.45]) {
+      shadow(k * 0.35, k * 0.12, 0.3); const wg = x.createLinearGradient(0, yy, 0, yy + HB); wg.addColorStop(0, wood[0]); wg.addColorStop(1, wood[1]); x.fillStyle = wg;
+      x.fillRect(px - HX, yy, PW + 2 * HX, HB); noShadow(); x.strokeStyle = 'rgba(80,60,40,.22)'; x.lineWidth = 1; x.strokeRect(px - HX + 0.5, yy + 0.5, PW + 2 * HX - 1, HB - 1);
+      x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(px - HX, yy + HB / 2 - 0.5, PW + 2 * HX, 1); // seam between the two halves
+    }
+  } else if (metal) {
+    shadow(k * 1.4, k * 0.6, 0.38); x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(px, py, PW, PH, k * 0.12) : x.rect(px, py, PW, PH); x.fill(); noShadow();
+    x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, PW, PH, k * 0.12) : x.rect(px, py, PW, PH); x.clip(); paper();
+    const sh2 = x.createLinearGradient(px, py, px + PW, py + PH); sh2.addColorStop(0, 'rgba(255,255,255,.28)'); sh2.addColorStop(0.35, 'rgba(255,255,255,.04)'); sh2.addColorStop(0.6, 'rgba(255,255,255,0)'); sh2.addColorStop(1, 'rgba(255,255,255,.10)');
+    x.fillStyle = sh2; x.fillRect(px, py, PW, PH); x.restore(); // gloss
+  } else {
+    shadow(k * 0.45, k * 0.15, 0.22); paper(); noShadow();
+  }
+  return d;
+}
+const sprites={};function sprite(p){return sprites[p.id]||(sprites[p.id]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='img/s/'+p.id+'.webp'}))}
+async function drawMock(){if(!cur)return;const p=cur,c=$('pdMock'),z=$('pdsz'),f=$('pdfin');if(!c||!z)return;const im=await sprite(p);if(!im||p!==cur)return;
+ const k=document.querySelector('.pd-in .sw button[aria-pressed=true]')?.dataset.k||p.lead,tw=im.width/6,o={size:z.value,fin:f.value,wide:p.o=='w'};
+ const big=sdMock(im,CK.indexOf(k)*tw,0,tw,im.height,{...o,W:1000,H:789});c.width=big.width;c.height=big.height;c.getContext('2d').drawImage(big,0,0);
+ const t=document.querySelector('.gt[data-g=mock]');if(t)t.style.backgroundImage='url('+sdMock(im,CK.indexOf(k)*tw,0,tw,im.height,{...o,W:120,H:153}).toDataURL('image/jpeg',.8)+')';
+ const cap=$('pdcap');if(cap)cap.textContent=z.selectedOptions[0].text+' in, '+f.selectedOptions[0].text.toLowerCase()}
 /* ---- detail ---- */
 function openP(id,pick){
  const p=P.find(x=>x.id===id);cur=p;const c0=CK.includes(pick)&&pick!==p.lead?pick:'';const d=$('pd');const wd=p.o=='w';
  const nav=ALL?list:FEAT.map(i=>P.find(x=>x.id===i)).filter(Boolean);const ix=nav.indexOf(p);
  d.innerHTML=`<div class="pd-in"><button class="x" aria-label="Close">×</button>
-  <div class="gal"><div class="gthumbs">${p.w?`<button class="gt" data-g="wall" aria-label="On a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-size:161% auto;background-position:50% ${p.w[1]*100/11}%"></button>`:''}${CK.map(c=>`<button class="gt" data-g="${c}" aria-label="${cname(c)}" style="${spr(p,c)};background-size:600% 100%"></button>`).join('')}</div>
-  <div class="gmain zoomable"><button class="gar gprev" aria-label="Previous picture">&#8249;</button>${p.w?`<div class="gwall" role="img" aria-label="${esc(p.t)} print on a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-position:0 ${p.w[1]*100/11}%"></div>`:''}<div id="pdImg" class="${wd?'wd':''}" role="img" aria-label="${esc(p.alt)}" style="${spr(p,c0||p.lead)}"></div><button class="gar gnext" aria-label="Next picture">&#8250;</button><button class="gzoom" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path class="pl" d="M10.5 7.5v6M7.5 10.5h6"/><path class="mi" d="M7.5 10.5h6"/></svg></button></div></div>
+  <div class="gal"><div class="gthumbs"><button class="gt gmk" data-g="mock" aria-label="Preview of your finished print"></button>${p.w?`<button class="gt" data-g="wall" aria-label="On a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-size:161% auto;background-position:50% ${p.w[1]*100/11}%"></button>`:''}${CK.map(c=>`<button class="gt" data-g="${c}" aria-label="${cname(c)}" style="${spr(p,c)};background-size:600% 100%"></button>`).join('')}</div>
+  <div class="gmain zoomable"><button class="gar gprev" aria-label="Previous picture">&#8249;</button>${p.w?`<div class="gwall" role="img" aria-label="${esc(p.t)} print on a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-position:0 ${p.w[1]*100/11}%"></div>`:''}<div id="pdImg" class="${wd?'wd':''}" role="img" aria-label="${esc(p.alt)}" style="${spr(p,c0||p.lead)}"></div><canvas id="pdMock" hidden aria-label="Preview of your finished print"></canvas><button class="gar gnext" aria-label="Next picture">&#8250;</button><button class="gzoom" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path class="pl" d="M10.5 7.5v6M7.5 10.5h6"/><path class="mi" d="M7.5 10.5h6"/></svg></button></div></div>
   <div class="pd-txt" data-id="${p.id}"><div class="cat">${esc(p.c)}</div><h2>${esc(p.t)}</h2>
   <p>${esc(p.d)}</p>
   <p class="meta">Patent No. ${esc(p.no)}. Filed ${esc(p.f)} by ${esc(p.by).replace(/\.$/,'')}${p.pl?', '+esc(p.pl):''}.${p.g?' Granted '+esc(p.g)+'.':''}</p>
   <div class="sw">${sw(c0||p.lead)}</div>
   <div class="row"><label class="sr" for="pdsz">Size</label><select id="pdsz">${SZ.map(s=>`<option value="${s[2]}">${wd?s[0].split('×').reverse().join('×'):s[0]}</option>`).join('')}</select><label class="sr" for="pdfin">Finish</label><select id="pdfin"></select></div>
-  <div class="row buy"><span class="price" id="pdpr"></span><button class="add">Add to cart</button></div>
+  <p class="meta" id="pdcapw">Preview: <span id="pdcap"></span></p><div class="row buy"><span class="price" id="pdpr"></span><button class="add">Add to cart</button></div>
   <p class="meta">Matte, gallery-quality paper. Frames have a clear front and arrive ready to hang. Free US shipping on orders of $35 or more.</p>
   ${ix>-1&&nav.length>1?`<div class="nav2"><button data-step="-1">‹ ${esc(nav[(ix-1+nav.length)%nav.length].t)}</button><button data-step="1">${esc(nav[(ix+1)%nav.length].t)} ›</button></div>`:''}</div></div>`;
  if(!d.open)d.showModal();fillFin();gzoom(false);gshow(c0||(p.w?'wall':p.lead),true);const u=new URL(location.href);u.searchParams.set('p',p.id);history.replaceState(null,'',u);document.title=p.t+' Patent Print | Salty Dogz Patent Co.';
 }
-function gshow(v,fromSw){const g=document.querySelector('.gal');if(!g)return;const w=g.querySelector('.gwall'),im=$('pdImg');g.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-current',b.dataset.g===v));
- if(v==='wall'&&w){w.hidden=false;im.style.opacity=0}else{if(w)w.hidden=true;im.style.opacity=1;im.style.backgroundPosition=pos(v);if(!fromSw){const sb=document.querySelector('.pd-in .sw button[data-k="'+v+'"]');if(sb){document.querySelectorAll('.pd-in .sw button').forEach(b=>b.setAttribute('aria-pressed',b===sb));document.querySelector('.pd-in .cn').textContent=sb.title}}}}
+function gshow(v,fromSw){const g=document.querySelector('.gal');if(!g)return;const w=g.querySelector('.gwall'),im=$('pdImg'),mk=$('pdMock');g.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-current',b.dataset.g===v));if(mk)mk.hidden=v!=='mock';
+ if(v==='mock'){gzoom(false);if(w)w.hidden=true;im.style.opacity=0}else if(v==='wall'&&w){w.hidden=false;im.style.opacity=0}else{if(w)w.hidden=true;im.style.opacity=1;im.style.backgroundPosition=pos(v);if(!fromSw){const sb=document.querySelector('.pd-in .sw button[data-k="'+v+'"]');if(sb){document.querySelectorAll('.pd-in .sw button').forEach(b=>b.setAttribute('aria-pressed',b===sb));document.querySelector('.pd-in .cn').textContent=sb.title}}}}
 function gzoom(on,ev){const g=document.querySelector('.gmain');if(!g)return;on=on??!g.classList.contains('zoomed');g.classList.toggle('zoomed',on);const b=g.querySelector('.gzoom');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Zoom out':'Zoom in');if(on&&ev)gpan(ev);if(!on)g.querySelectorAll('#pdImg,.gwall').forEach(e=>e.style.transformOrigin='')}
 function gpan(ev){const g=document.querySelector('.gmain.zoomed');if(!g)return;const r=g.getBoundingClientRect();const x=Math.min(100,Math.max(0,(ev.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(ev.clientY-r.top)/r.height*100));g.querySelectorAll('#pdImg,.gwall').forEach(e=>{const er=e.getBoundingClientRect();e.style.transformOrigin=`${x}% ${y}%`})}
 document.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.gmain.zoomed'))gpan(e)});
@@ -594,7 +665,7 @@ document.addEventListener('click',e=>{
  const gm=e.target.closest('.gmain');if(gm&&!e.target.closest('.gar')){gzoom(undefined,e);return}
  const gt=e.target.closest('.gt');if(gt){gzoom(false);gshow(gt.dataset.g);return}
  const ga=e.target.closest('.gar');if(ga){const bs=[...document.querySelectorAll('.gal .gt')],i=bs.findIndex(b=>b.getAttribute('aria-current')==='true');gshow(bs[(i+(ga.classList.contains('gnext')?1:-1)+bs.length)%bs.length].dataset.g);return}
- const s=e.target.closest('.sw button[data-k]');if(s){const box=s.closest('.card,.pd-in');box.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b===s));box.querySelector('.cn').textContent=s.title;const pr=box.querySelector('.pr');if(pr)pr.style.backgroundPosition=pos(s.dataset.k);else gshow(s.dataset.k,true);return}
+ const s=e.target.closest('.sw button[data-k]');if(s){const box=s.closest('.card,.pd-in');box.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b===s));box.querySelector('.cn').textContent=s.title;const pr=box.querySelector('.pr');if(pr)pr.style.backgroundPosition=pos(s.dataset.k);else{const onMock=!$('pdMock').hidden;drawMock();if(!onMock)gshow(s.dataset.k,true)}return}
  const a=e.target.closest('.add');if(a&&cur){if(cart.length>=10){a.textContent='Cart is full (10 prints per order)';setTimeout(()=>a.textContent='Add to cart',2500);return}const k=document.querySelector('.pd-in .sw button[aria-pressed=true]')?.dataset.k||cur.lead;cart.push({id:cur.id,color:k,size:$('pdsz').value,fr:$('pdfin').value});saveCart();a.textContent='Added';setTimeout(()=>a.textContent='Add to cart',1200);return}
  if(e.target.id==='cartBtn'){openCart();return}
  const rm=e.target.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);saveCart();openCart();return}
@@ -604,8 +675,8 @@ document.addEventListener('keydown',e=>{if(!$('pd').open||!cur)return;if(e.key==
 let count=0;const T0=document.title;
 $('pd').addEventListener('close',()=>{const u=new URL(location.href);u.searchParams.delete('p');history.replaceState(null,'',u);document.title=T0;cur=null});
 if(PP&&P.some(x=>x.id===PP))setTimeout(()=>openP(PP),50);
-function fillFin(){const z=$('pdsz'),f=$('pdfin');if(!z||!f)return;const keep=f.value;f.innerHTML=FIN.filter(x=>(!x[2]||x[2][z.value])&&!(cur&&cur.o=='w'&&x[0][0]==='h')).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');if([...f.options].some(o=>o.value===keep))f.value=keep;$('pdpr').textContent='$'+price(z.value,f.value)}
-document.addEventListener('change',e=>{if(e.target.id==='pdsz'||e.target.id==='pdfin')fillFin()});
+function fillFin(){const z=$('pdsz'),f=$('pdfin');if(!z||!f)return;const keep=f.value;f.innerHTML=FIN.filter(x=>(!x[2]||x[2][z.value])&&!(cur&&cur.o=='w'&&x[0][0]==='h')).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');if([...f.options].some(o=>o.value===keep))f.value=keep;$('pdpr').textContent='$'+price(z.value,f.value);drawMock()}
+document.addEventListener('change',e=>{if(e.target.id==='pdsz'||e.target.id==='pdfin'){fillFin();gshow('mock')}});
 let cart=[];try{cart=JSON.parse(localStorage.getItem('sdpcart')||'[]').filter(i=>{if(!i||!PP0(i.id)||!CK.includes(i.color)||!SZ.some(z=>z[2]===i.size))return false;const f=FIN.find(x=>x[0]===(i.fr||''));if(!f||(f[2]&&!f[2][i.size]))return false;return !(P.find(p=>p.id===i.id).o=='w'&&(i.fr||'')[0]==='h')}).slice(0,10)}catch(e){cart=[]}
 function PP0(id){return P.some(p=>p.id===id)}
 function saveCart(){try{localStorage.setItem('sdpcart',JSON.stringify(cart))}catch(e){}$('cartBtn').textContent=`Cart (${cart.length})`}
