@@ -1,8 +1,8 @@
 # Salty Dogz Patent Co. website (saltydogzpatents.com)
 
 The shop for vintage patent drawing prints. Plain web pages: **whatever is in `site/` is the
-website**. Payment and Printful orders will be handled by `salty-checkout-robot`
-(see the patent checkout plan there). The print art comes from the Salty Dogz Patent App.
+website**. Payment, print files and Printful orders are handled by the `salty-patents-checkout` robot
+(live since Dec 24, 2026; Dave approves every order before Printful). The print art comes from the Salty Dogz Patent App.
 
 ## Dave's rules (always follow these)
 
@@ -23,13 +23,23 @@ website**. Payment and Printful orders will be handled by `salty-checkout-robot`
 | `site/img/s/<id>.webp` | Each print in 6 colors side by side (black, blue, green, red, purple, vintage) |
 | `site/img/w/<n>.webp` | Brick-wall pictures, 12 prints per file. `p.w = [file, slot]` |
 | `site/img/rooms/` | The 4 "On the wall" room pictures |
+| `site/prints/<id>.html` | One page per print for Google and Pinterest, plus `site/prints/index.html` (every print). Made by `src/build_prints.py` |
+| `site/img/one/<id>.jpg` | Each print in its lead color (made by `build_prints.py` from `img/s/`) |
+| `site/sitemap.xml`, `site/robots.txt` | Made by `build_prints.py`. Rerun it whenever prints are added |
+| `src/mock.js` | Finished-print preview (frames, hangers, metal). Same drawing as `MOCK` in the checkout robot: change both |
 | `wrangler.jsonc` | Tells Cloudflare to publish `site/` |
 
-Prices: $25 / $35 / $45 / $55 / $65 for 8x10 / 11x14 / 16x20 / 18x24 / 24x36, free US shipping.
-The cart is not connected to checkout yet; it shows an "opens very soon" note.
+Prices: $25 / $35 / $45 / $55 / $65 for 8x10 / 11x14 / 16x20 / 18x24 / 24x36 unframed. Frame, hanger and
+metal add-ons are `FA`, `HA` and `FIN` in `src/page.html` and the top of the robot's `worker.js` (cents):
+change both together. Shipping $5.95, free on orders of $35 or more. Wood hangers only on tall prints.
+
+`src/page.html` is the shop. It is turned into `site/index.html` and `site/shop.html` with the print list
+from `site_P.json` replacing `/*__P__*/`.
 
 ## How it goes live
 
 Putting a change on `main` publishes it through Cloudflare (Workers Builds: salty-patents-site).
 Test first (`python3 -m http.server 8124 --directory site`), show Dave, get a clear yes, then push.
 If something breaks, `git revert` on `main` and push, and tell Dave.
+
+After adding prints: rebuild the shop page, then run `python3 src/build_prints.py` so each new print gets its page and the sitemap is updated.
