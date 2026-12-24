@@ -139,6 +139,43 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
  box-shadow:inset 0 4px 4px -1px rgba(20,10,0,.95),0 1px 0 rgba(255,235,180,.2),0 4px 5px rgba(0,0,0,.6)}
 .rod{position:absolute;bottom:4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#fbecb6,#b58c3e 45%,#5a3f12 90%);box-shadow:0 1px 2px rgba(0,0,0,.7),0 0 0 2px rgba(0,0,0,.18)}
+
+/* card catalog, modeled on a real library cabinet */
+.drawers{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding:14px;border-radius:3px;
+ background:linear-gradient(rgba(120,70,20,.18),rgba(90,50,10,.28)),url(img/oak.webp) 0 0/1100px auto;
+ box-shadow:inset 0 0 0 1px rgba(60,35,10,.5),inset 0 0 30px rgba(70,40,10,.35),0 2px 0 #6b4a22,0 26px 50px rgba(60,40,10,.35)}
+.drawer{gap:0;padding:13px 10px 10px;border:0;border-radius:1px;
+ background:linear-gradient(180deg,rgba(255,245,220,.10),rgba(0,0,0,0) 30%,rgba(60,30,0,.10)),url(img/oak.webp) var(--gx,0) var(--gy,0)/1100px auto;
+ box-shadow:0 0 0 1px rgba(70,40,10,.55),0 0 0 3px rgba(40,22,5,.22),inset 1px 1px 0 rgba(255,240,210,.45),inset -1px -1px 0 rgba(90,55,15,.45),inset 0 0 12px rgba(90,50,10,.12)}
+.drawer::before{background:linear-gradient(100deg,transparent 25%,rgba(255,250,235,.13) 40%,transparent 55%)}
+.drawer::after{display:none}
+.drawer:hover,.drawer:focus-visible{box-shadow:0 0 0 1px rgba(70,40,10,.55),0 10px 16px rgba(40,20,0,.35),inset 1px 1px 0 rgba(255,240,210,.45)}
+.plate{width:84%;padding:6px 9px;border-radius:1px;z-index:1;
+ background:radial-gradient(circle at 5px 5px,#3a2c14 1.6px,#e8d6a0 2.2px,#7a6230 3.4px,transparent 3.8px),
+  radial-gradient(circle at calc(100% - 5px) 5px,#3a2c14 1.6px,#e8d6a0 2.2px,#7a6230 3.4px,transparent 3.8px),
+  radial-gradient(circle at 5px calc(100% - 5px),#3a2c14 1.6px,#e8d6a0 2.2px,#7a6230 3.4px,transparent 3.8px),
+  radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#3a2c14 1.6px,#e8d6a0 2.2px,#7a6230 3.4px,transparent 3.8px),
+  linear-gradient(180deg,#efe2b8 0%,#c4a865 20%,#9c8040 55%,#c7ad6c 85%,#7c6332 100%);
+ box-shadow:inset 0 1px 0 rgba(255,250,225,.8),inset 0 -1px 0 rgba(50,35,10,.6),0 1px 1px rgba(40,20,0,.55),0 3px 5px rgba(60,35,5,.35)}
+.plate::before,.plate::after{display:none}
+.plate span{background:#fbf8f0;color:#262320;min-height:40px;padding:5px 4px 4px;font-size:14px;
+ box-shadow:inset 0 3px 3px -1px rgba(40,30,10,.5),inset 0 -1px 0 rgba(0,0,0,.08)}
+.pull{width:26px;height:42px;margin-top:-2px;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2056%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b5226%22/%3E%3Cstop%20offset%3D%22.22%22%20stop-color%3D%22%23c9ad6a%22/%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23fbf0c8%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23d2b675%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235e461d%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%22.35%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.25%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M11%200h12v29c0%207%203%2012%207%2017%202%203%201%208-3%209H7c-4-1-5-6-3-9%204-5%207-10%207-17z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M11%200h12v29c0%207%203%2012%207%2017%202%203%201%208-3%209H7c-4-1-5-6-3-9%204-5%207-10%207-17z%22%20fill%3D%22url%28%23v%29%22/%3E%3Cpath%20d%3D%22M5%2050c6%202%2018%202%2024%200%22%20stroke%3D%22%23fff6d8%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 4px 3px rgba(50,25,0,.45))}
+.pull::before,.pull::after{display:none}
+.rod{position:static;margin:4px auto 0;width:15px;height:15px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#fff6d4 0,#e2c886 18%,#b0904a 48%,#6e5422 80%,#4a3714 100%);
+ box-shadow:0 3px 4px rgba(50,25,0,.5),0 0 0 1px rgba(60,40,10,.35)}
+.drawer.blank{pointer-events:none}
+.drawer.blank .plate span{min-height:40px}
+@media (max-width:560px){
+ .drawers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ .drawer{padding:9px 6px 8px}
+ .plate{width:94%;padding:5px 6px}
+ .plate span{font-size:12px;min-height:38px;padding:4px 2px 3px}
+ .plate em{font-size:9px;margin-bottom:2px}.plate small{font-size:10.5px;margin-top:2px}
+ .pull{width:20px;height:32px}.rod{width:12px;height:12px;margin-top:3px}
+}
+
 .drawer:hover .plate,.drawer:focus-visible .plate{z-index:2}
 
 /* ---------- decade ribbon ---------- */
@@ -413,6 +450,8 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 /* ---- home ---- */
 if(!ALL){
  $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[0,.08,.14,.04,.18,.1,0,.12][k%8]};--tc:${k%3?'60,30,10':'90,60,30'}" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
+ const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px"><span class="plate"><span></span></span><i class="pull"></i><i class="rod"></i></span>`)};
+ fillDrawers();addEventListener('resize',fillDrawers);
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
  $('decs').innerHTML=ds.map(d=>`<a class="dec" href="shop.html?d=${d}"><span>${D[d]}</span><i style="--h:${Math.max(14,Math.round(D[d]/mx*180))}"></i><b>${dl(d)}</b></a>`).join('');
