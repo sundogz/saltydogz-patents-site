@@ -55,7 +55,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
  background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 75% 40%,transparent 40%,rgba(4,20,34,.55))}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(78vh,720px);padding-top:56px;padding-bottom:56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(66vh,620px);padding-top:40px;padding-bottom:40px}
 .hero h1{font-size:clamp(44px,6vw,84px);letter-spacing:-.01em}
 .hero p{font:italic 500 clamp(19px,1.7vw,23px)/1.45 var(--serif);max-width:28em;margin:20px 0 30px;color:#d9e3ec}
 .hsearch{display:flex;max-width:520px;background:#f5efe1;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -92,6 +92,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .link{font:500 16px var(--ui);text-underline-offset:5px}
 
 /* ---------- card catalog ---------- */
+.sec.catalog{padding-top:clamp(40px,5vw,64px)}
 .catalog{background:#e4d6b4 url(img/body-paper.webp) center/600px auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;padding:14px;border-radius:4px;
  background:linear-gradient(rgba(25,12,4,.55),rgba(25,12,4,.7)),url(img/oak.webp) 0 0/900px auto;
@@ -166,6 +167,32 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .rod{position:static;margin:4px auto 0;width:15px;height:15px;border-radius:50%;
  background:radial-gradient(circle at 38% 32%,#fff6d4 0,#e2c886 18%,#b0904a 48%,#6e5422 80%,#4a3714 100%);
  box-shadow:0 3px 4px rgba(50,25,0,.5),0 0 0 1px rgba(60,40,10,.35)}
+/* aged finish: darker oak, per-drawer tone, wear */
+.drawers{background:linear-gradient(rgba(20,10,2,.35),rgba(20,10,2,.5)),url(img/oak.webp) 0 0/1100px auto}
+.drawer::after{display:block;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:1px;mix-blend-mode:normal;
+ background:url(img/wear.webp) var(--wx,0) var(--wy,0)/800px auto,
+  radial-gradient(ellipse 34% 26% at 50% 66%,rgba(255,215,160,.13),transparent 70%),
+  radial-gradient(ellipse 60% 40% at var(--sx,30%) var(--sy,70%),rgba(var(--tc,40,20,5),calc(var(--ta,0) * .5)),transparent 75%),
+  linear-gradient(rgba(var(--tc,40,20,5),var(--ta,0)),rgba(var(--tc,40,20,5),var(--ta,0)));
+ box-shadow:inset 0 0 16px rgba(15,6,0,.38),inset 0 -6px 10px -4px rgba(15,6,0,.3)}
+.pull,.rod{position:relative;z-index:1;left:auto;bottom:auto}
+/* oil-rubbed bronze hardware, worn reddish oak (matches reference cabinet) */
+.drawers{gap:14px;padding:16px;background:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak.webp) 0 0/1100px auto}
+.drawer{box-shadow:0 0 0 1px rgba(30,12,2,.75),0 0 0 3px rgba(214,160,96,.28),0 0 0 4px rgba(30,12,2,.35),inset 1px 1px 0 rgba(255,215,170,.3),inset -1px -1px 0 rgba(40,15,0,.5)}
+.plate{background:radial-gradient(circle at 5px 5px,#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
+  radial-gradient(circle at calc(100% - 5px) 5px,#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
+  radial-gradient(circle at 5px calc(100% - 5px),#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
+  radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
+  linear-gradient(180deg,#c2b07a 0%,#8a7a4c 20%,#5a4c2c 55%,#8c7b4e 82%,#3c3220 100%);
+ box-shadow:inset 0 1px 0 rgba(220,210,170,.45),inset 0 -1px 0 rgba(0,0,0,.6),0 1px 1px rgba(0,0,0,.6),0 3px 5px rgba(30,10,0,.4)}
+.plate span{background:#efe9d8}
+.pull{filter:sepia(.8) saturate(.8) brightness(.62) contrast(1.15) drop-shadow(0 4px 3px rgba(30,10,0,.5))}
+.rod{margin-top:8px;width:46px;height:14px;border-radius:1px;
+ background:radial-gradient(circle at 5px 50%,#141210 1.2px,#8a7a52 1.8px,transparent 2.6px),radial-gradient(circle at calc(100% - 5px) 50%,#141210 1.2px,#8a7a52 1.8px,transparent 2.6px),linear-gradient(#8c7d55,#4f4429 50%,#2e2716);
+ box-shadow:inset 0 1px 0 rgba(235,220,170,.4),0 1px 2px rgba(0,0,0,.6)}
+.rod::before{content:none}
+.rod::after{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#f0e2b0 0,#b39e66 22%,#6d5e38 58%,#2f2816 96%);box-shadow:0 2px 3px rgba(0,0,0,.6)}
 .drawer.blank{pointer-events:none}
 .drawer.blank .plate span{min-height:40px}
 @media (max-width:560px){
@@ -296,6 +323,15 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 #pdImg{height:86%;aspect-ratio:600/764;background-size:600% 100%;box-shadow:0 12px 28px rgba(30,22,10,.32);transition:background-position 0s,opacity .3s}
 #pdImg.wd{height:auto;width:88%;aspect-ratio:764/600}
 .gar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:28px;line-height:1;cursor:pointer;color:#222}
+.gmain.zoomable{cursor:zoom-in}
+.gmain.zoomed{cursor:zoom-out}
+.gmain #pdImg,.gmain .gwall{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,background-position 0s}
+.gmain.zoomed #pdImg{transform:scale(2.4);box-shadow:none}
+.gmain.zoomed .gwall{transform:scale(2.2)}
+.gmain.zoomed .gar{opacity:0;pointer-events:none}
+.gzoom{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;color:#222}
+.gzoom svg{width:22px;height:22px}
+.gzoom .mi{display:none}.gmain.zoomed .gzoom .pl{display:none}.gmain.zoomed .gzoom .mi{display:inline}
 .gprev{left:12px}.gnext{right:12px}
 @media(max-width:700px){.gal{grid-template-columns:1fr}.gthumbs{flex-direction:row;order:2;height:auto;min-height:0;overflow-x:auto}}
 .pd-txt .cat{font:14px var(--type);color:var(--seal)}
@@ -452,8 +488,8 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 
 /* ---- home ---- */
 if(!ALL){
- $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[0,.08,.14,.04,.18,.1,0,.12][k%8]};--tc:${k%3?'60,30,10':'90,60,30'}" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
- const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`)};
+ $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[.0,.30,.42,.18,.50,.25,.12,.38,.22][k%9]};--tc:${['200,150,90','30,14,4','60,25,8','215,165,100','25,12,4','130,50,20','200,150,90','40,20,6','150,70,30'][k%9]};--wx:${-(k*173%600)}px;--wy:${-(k*89%300)}px;--sx:${20+k*37%60}%;--sy:${20+k*53%60}%" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
+ const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px;--ta:${[.3,.15,.4,.2][i%4]};--tc:${['30,14,4','200,150,90','60,25,8','130,50,20'][i%4]};--wx:${-(i*211%600)}px;--wy:${-(i*131%300)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`)};
  fillDrawers();addEventListener('resize',fillDrawers);
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
@@ -509,7 +545,7 @@ function openP(id){
  const nav=ALL?list:FEAT.map(i=>P.find(x=>x.id===i)).filter(Boolean);const ix=nav.indexOf(p);
  d.innerHTML=`<div class="pd-in"><button class="x" aria-label="Close">×</button>
   <div class="gal"><div class="gthumbs">${p.w?`<button class="gt" data-g="wall" aria-label="On a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-size:161% auto;background-position:50% ${p.w[1]*100/11}%"></button>`:''}${CK.map(c=>`<button class="gt" data-g="${c}" aria-label="${cname(c)}" style="${spr(p,c)};background-size:600% 100%"></button>`).join('')}</div>
-  <div class="gmain"><button class="gar gprev" aria-label="Previous picture">&#8249;</button>${p.w?`<div class="gwall" role="img" aria-label="${esc(p.t)} print on a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-position:0 ${p.w[1]*100/11}%"></div>`:''}<div id="pdImg" class="${wd?'wd':''}" role="img" aria-label="${esc(p.alt)}" style="${spr(p,p.lead)}"></div><button class="gar gnext" aria-label="Next picture">&#8250;</button></div></div>
+  <div class="gmain zoomable"><button class="gar gprev" aria-label="Previous picture">&#8249;</button>${p.w?`<div class="gwall" role="img" aria-label="${esc(p.t)} print on a brick wall" style="background-image:url(img/w/${p.w[0]}.webp);background-position:0 ${p.w[1]*100/11}%"></div>`:''}<div id="pdImg" class="${wd?'wd':''}" role="img" aria-label="${esc(p.alt)}" style="${spr(p,p.lead)}"></div><button class="gar gnext" aria-label="Next picture">&#8250;</button><button class="gzoom" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path class="pl" d="M10.5 7.5v6M7.5 10.5h6"/><path class="mi" d="M7.5 10.5h6"/></svg></button></div></div>
   <div class="pd-txt" data-id="${p.id}"><div class="cat">${esc(p.c)}</div><h2>${esc(p.t)}</h2>
   <p>${esc(p.d)}</p>
   <p class="meta">Patent No. ${esc(p.no)}. Filed ${esc(p.f)} by ${esc(p.by).replace(/\.$/,'')}${p.pl?', '+esc(p.pl):''}.${p.g?' Granted '+esc(p.g)+'.':''}</p>
@@ -517,21 +553,26 @@ function openP(id){
   <div class="row"><label class="sr" for="pdsz">Size</label><select id="pdsz">${SZ.map(s=>`<option>${wd?s[0].split('×').reverse().join('×'):s[0]}, $${s[1]}</option>`).join('')}</select><button class="add">Add to cart</button></div>
   <p class="meta">Unframed matte print. Free shipping on every US order.</p>
   ${ix>-1&&nav.length>1?`<div class="nav2"><button data-step="-1">‹ ${esc(nav[(ix-1+nav.length)%nav.length].t)}</button><button data-step="1">${esc(nav[(ix+1)%nav.length].t)} ›</button></div>`:''}</div></div>`;
- if(!d.open)d.showModal();gshow(p.w?'wall':p.lead,true);const u=new URL(location.href);u.searchParams.set('p',p.id);history.replaceState(null,'',u);document.title=p.t+' Patent Print | Salty Dogz Patent Co.';
+ if(!d.open)d.showModal();gzoom(false);gshow(p.w?'wall':p.lead,true);const u=new URL(location.href);u.searchParams.set('p',p.id);history.replaceState(null,'',u);document.title=p.t+' Patent Print | Salty Dogz Patent Co.';
 }
 function gshow(v,fromSw){const g=document.querySelector('.gal');if(!g)return;const w=g.querySelector('.gwall'),im=$('pdImg');g.querySelectorAll('.gt').forEach(b=>b.setAttribute('aria-current',b.dataset.g===v));
  if(v==='wall'&&w){w.hidden=false;im.style.opacity=0}else{if(w)w.hidden=true;im.style.opacity=1;im.style.backgroundPosition=pos(v);if(!fromSw){const sb=document.querySelector('.pd-in .sw button[data-k="'+v+'"]');if(sb){document.querySelectorAll('.pd-in .sw button').forEach(b=>b.setAttribute('aria-pressed',b===sb));document.querySelector('.pd-in .cn').textContent=sb.title}}}}
+function gzoom(on,ev){const g=document.querySelector('.gmain');if(!g)return;on=on??!g.classList.contains('zoomed');g.classList.toggle('zoomed',on);const b=g.querySelector('.gzoom');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Zoom out':'Zoom in');if(on&&ev)gpan(ev);if(!on)g.querySelectorAll('#pdImg,.gwall').forEach(e=>e.style.transformOrigin='')}
+function gpan(ev){const g=document.querySelector('.gmain.zoomed');if(!g)return;const r=g.getBoundingClientRect();const x=Math.min(100,Math.max(0,(ev.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(ev.clientY-r.top)/r.height*100));g.querySelectorAll('#pdImg,.gwall').forEach(e=>{const er=e.getBoundingClientRect();e.style.transformOrigin=`${x}% ${y}%`})}
+document.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('.gmain.zoomed'))gpan(e)});
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){openP(o.dataset.open);return}
  if(e.target.closest('.x')||e.target.id==='pd'){$('pd').close();return}
  const stp=e.target.closest('[data-step]');if(stp&&cur){const nav=ALL?list:FEAT.map(i=>P.find(x=>x.id===i)).filter(Boolean);const i=nav.indexOf(cur);openP(nav[(i+ +stp.dataset.step+nav.length)%nav.length].id);return}
- const gt=e.target.closest('.gt');if(gt){gshow(gt.dataset.g);return}
+ const gz=e.target.closest('.gzoom');if(gz){const r=gz.closest('.gmain').getBoundingClientRect();gzoom(undefined,{clientX:r.left+r.width/2,clientY:r.top+r.height/2});return}
+ const gm=e.target.closest('.gmain');if(gm&&!e.target.closest('.gar')){gzoom(undefined,e);return}
+ const gt=e.target.closest('.gt');if(gt){gzoom(false);gshow(gt.dataset.g);return}
  const ga=e.target.closest('.gar');if(ga){const bs=[...document.querySelectorAll('.gal .gt')],i=bs.findIndex(b=>b.getAttribute('aria-current')==='true');gshow(bs[(i+(ga.classList.contains('gnext')?1:-1)+bs.length)%bs.length].dataset.g);return}
  const s=e.target.closest('.sw button[data-k]');if(s){const box=s.closest('.card,.pd-in');box.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b===s));box.querySelector('.cn').textContent=s.title;const pr=box.querySelector('.pr');if(pr)pr.style.backgroundPosition=pos(s.dataset.k);else gshow(s.dataset.k,true);return}
  const a=e.target.closest('.add');if(a){count++;$('cartBtn').textContent=`Cart (${count})`;soon();a.textContent='Added';setTimeout(()=>a.textContent='Add to cart',1200);return}
  if(e.target.id==='cartBtn')soon();
 });
-document.addEventListener('keydown',e=>{if(!$('pd').open||!cur)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=document.querySelector(`.nav2 [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b)b.click()}});
+document.addEventListener('keydown',e=>{if(!$('pd').open||!cur)return;if(e.key==='Escape'&&document.querySelector('.gmain.zoomed')){e.preventDefault();gzoom(false);return}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=document.querySelector(`.nav2 [data-step="${e.key==='ArrowRight'?1:-1}"]`);if(b)b.click()}});
 let count=0;const T0=document.title;
 $('pd').addEventListener('close',()=>{const u=new URL(location.href);u.searchParams.delete('p');history.replaceState(null,'',u);document.title=T0;cur=null});
 if(PP&&P.some(x=>x.id===PP))setTimeout(()=>openP(PP),50);
