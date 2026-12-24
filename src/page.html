@@ -639,11 +639,18 @@ function sdMock(art, sx, sy, sw, sh, o) {
   }
   return d;
 }
+/* The shop pictures are 11x14 shaped. Sizes within a few percent of that are fitted with a tiny stretch nobody can see;
+   24x36 uses its own pictures (img/s36/), made by the same print maker the robot prints with, so the preview matches the real print. */
+function fitArt(im,sx,sy,sw,sh,want){if(Math.abs(sw/sh-want)/want<.015)return{src:im,x:sx,y:sy,w:sw,h:sh};
+ const W=Math.round(sh*want),o=document.createElement('canvas');o.width=W;o.height=sh;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,sw,sh,0,0,W,sh);return{src:o,x:0,y:0,w:W,h:sh}}
+const s36={};function sprite36(p){return s36[p.id]||(s36[p.id]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='img/s36/'+p.id+'.webp'}))}
 const sprites={};function sprite(p){return sprites[p.id]||(sprites[p.id]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='img/s/'+p.id+'.webp'}))}
 async function drawMock(){if(!cur)return;const p=cur,c=$('pdMock'),z=$('pdsz'),f=$('pdfin');if(!c||!z)return;const im=await sprite(p);if(!im||p!==cur)return;
  const k=document.querySelector('.pd-in .sw button[aria-pressed=true]')?.dataset.k||p.lead,tw=im.width/6,o={size:z.value,fin:f.value,wide:p.o=='w'};
- const big=sdMock(im,CK.indexOf(k)*tw,0,tw,im.height,{...o,W:1000,H:789});c.width=big.width;c.height=big.height;c.getContext('2d').drawImage(big,0,0);
- const t=document.querySelector('.gt[data-g=mock]');if(t)t.style.backgroundImage='url('+sdMock(im,CK.indexOf(k)*tw,0,tw,im.height,{...o,W:120,H:153}).toDataURL('image/jpeg',.8)+')';
+ const [za,zb]=z.value.split('x').map(Number),want=o.wide?Math.max(za,zb)/Math.min(za,zb):Math.min(za,zb)/Math.max(za,zb),i36=z.value==='24x36'?await sprite36(p):null;if(p!==cur)return;
+ const A=i36?{src:i36,x:CK.indexOf(k)*i36.width/6,y:0,w:i36.width/6,h:i36.height}:fitArt(im,CK.indexOf(k)*tw,0,tw,im.height,want);
+ const big=sdMock(A.src,A.x,A.y,A.w,A.h,{...o,W:1000,H:789});c.width=big.width;c.height=big.height;c.getContext('2d').drawImage(big,0,0);
+ const t=document.querySelector('.gt[data-g=mock]');if(t)t.style.backgroundImage='url('+sdMock(A.src,A.x,A.y,A.w,A.h,{...o,W:120,H:153}).toDataURL('image/jpeg',.8)+')';
  const cap=$('pdcap');if(cap)cap.textContent=z.selectedOptions[0].text+' in, '+f.selectedOptions[0].text.toLowerCase()}
 /* ---- detail ---- */
 function openP(id,pick){
