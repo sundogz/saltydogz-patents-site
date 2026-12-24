@@ -357,7 +357,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="ann">Vintage patent prints, made to order. From $25 with free US shipping.</div>
+<div class="ann">Vintage patent prints, made to order. Free US shipping on orders of $35 or more.</div>
 <header class="top"><div class="wrap">
  <nav class="tnav l" aria-label="Main"><a href="shop.html">Shop all prints</a><a href="index.html#catalog">Categories</a><a href="index.html#story">Our story</a></nav>
  <a class="mark" href="index.html" aria-label="Salty Dogz Patent Co. home"><img src="img/pete.png" alt="" width="122" height="118"><span><span class="mn">Salty Dogz</span><span class="ms">Patent Co.</span></span></a>
@@ -424,7 +424,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
  <div class="steps">
   <div><h3>Found in the archive</h3><p>Every design begins as a real U.S. patent, filed by a real inventor, most well over a century ago.</p></div>
   <div><h3>Cleaned line by line</h3><p>We repair the linework and set the title, filing date and inventor's name in our own engraved style.</p></div>
-  <div><h3>Your color, your size</h3><p>Printed on matte, gallery-quality paper from 8×10 up to 24×36, with free shipping on every US order.</p></div>
+  <div><h3>Your color, your size</h3><p>Printed on matte, gallery-quality paper from 8×10 up to 24×36, with free US shipping on orders of $35 or more.</p></div>
  </div>
 </div></section>
 
@@ -553,7 +553,7 @@ function openP(id){
   <p class="meta">Patent No. ${esc(p.no)}. Filed ${esc(p.f)} by ${esc(p.by).replace(/\.$/,'')}${p.pl?', '+esc(p.pl):''}.${p.g?' Granted '+esc(p.g)+'.':''}</p>
   <div class="sw">${sw(p.lead)}</div>
   <div class="row"><label class="sr" for="pdsz">Size</label><select id="pdsz">${SZ.map(s=>`<option>${wd?s[0].split('×').reverse().join('×'):s[0]}, $${s[1]}</option>`).join('')}</select><button class="add">Add to cart</button></div>
-  <p class="meta">Unframed matte print. Free shipping on every US order.</p>
+  <p class="meta">Unframed matte print. Free US shipping on orders of $35 or more.</p>
   ${ix>-1&&nav.length>1?`<div class="nav2"><button data-step="-1">‹ ${esc(nav[(ix-1+nav.length)%nav.length].t)}</button><button data-step="1">${esc(nav[(ix+1)%nav.length].t)} ›</button></div>`:''}</div></div>`;
  if(!d.open)d.showModal();gzoom(false);gshow(p.w?'wall':p.lead,true);const u=new URL(location.href);u.searchParams.set('p',p.id);history.replaceState(null,'',u);document.title=p.t+' Patent Print | Salty Dogz Patent Co.';
 }
