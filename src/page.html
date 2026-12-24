@@ -362,7 +362,7 @@ const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const m=[...Array(b.
 const hit=(p,w)=>{if(p.k.includes(w))return true;if(w.length<5)return false;if(!p.w2)p.w2=p.k.split(/[^a-z0-9]+/).filter(x=>x.length>3);return p.w2.some(x=>lev(x,w)<=1||lev(stem(x),w)<=1)};
 const ALL=/\/shop(\.html)?\/?$/.test(location.pathname);
 if(ALL)document.documentElement.classList.add('allpage');
-const cats=ORD.filter(c=>P.some(p=>p.c===c));
+const cats=ORD.filter(c=>P.some(p=>p.c===c)).sort((a,b)=>a.localeCompare(b));
 const cnt={};P.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);
 
 function sw(sel){return COL.map(c=>`<button aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===sel}" data-k="${c[0]}" style="background:${c[2]}"></button>`).join('')+`<span class="cn">${cname(sel)}</span>`}
