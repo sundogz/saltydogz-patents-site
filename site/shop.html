@@ -170,7 +170,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 /* aged finish: darker oak, per-drawer tone, wear */
 .drawers{background:linear-gradient(rgba(20,10,2,.35),rgba(20,10,2,.5)),url(img/oak.webp) 0 0/1100px auto}
 .drawer::after{display:block;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:1px;mix-blend-mode:normal;
- background:url(img/wear.webp) var(--wx,0) var(--wy,0)/800px auto,
+ background:var(--edge,url(img/edge0.webp)) 0 0/100% 100% no-repeat,url(img/wear.webp) var(--wx,0) var(--wy,0)/800px auto,
   radial-gradient(ellipse 34% 26% at 50% 66%,rgba(255,215,160,.13),transparent 70%),
   radial-gradient(ellipse 60% 40% at var(--sx,30%) var(--sy,70%),rgba(var(--tc,40,20,5),calc(var(--ta,0) * .5)),transparent 75%),
   linear-gradient(rgba(var(--tc,40,20,5),var(--ta,0)),rgba(var(--tc,40,20,5),var(--ta,0)));
@@ -186,7 +186,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
   linear-gradient(180deg,#c2b07a 0%,#8a7a4c 20%,#5a4c2c 55%,#8c7b4e 82%,#3c3220 100%);
  box-shadow:inset 0 1px 0 rgba(220,210,170,.45),inset 0 -1px 0 rgba(0,0,0,.6),0 1px 1px rgba(0,0,0,.6),0 3px 5px rgba(30,10,0,.4)}
 .plate span{background:#efe9d8}
-.pull{filter:sepia(.8) saturate(.8) brightness(.62) contrast(1.15) drop-shadow(0 4px 3px rgba(30,10,0,.5))}
+.pull{filter:sepia(.9) saturate(1.5) brightness(.6) contrast(1.15) drop-shadow(0 4px 3px rgba(30,10,0,.5))}
 .rod{margin-top:8px;width:46px;height:14px;border-radius:1px;
  background:radial-gradient(circle at 5px 50%,#141210 1.2px,#8a7a52 1.8px,transparent 2.6px),radial-gradient(circle at calc(100% - 5px) 50%,#141210 1.2px,#8a7a52 1.8px,transparent 2.6px),linear-gradient(#8c7d55,#4f4429 50%,#2e2716);
  box-shadow:inset 0 1px 0 rgba(235,220,170,.4),0 1px 2px rgba(0,0,0,.6)}
@@ -488,8 +488,8 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 
 /* ---- home ---- */
 if(!ALL){
- $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[.0,.30,.42,.18,.50,.25,.12,.38,.22][k%9]};--tc:${['200,150,90','30,14,4','60,25,8','215,165,100','25,12,4','130,50,20','200,150,90','40,20,6','150,70,30'][k%9]};--wx:${-(k*173%600)}px;--wy:${-(k*89%300)}px;--sx:${20+k*37%60}%;--sy:${20+k*53%60}%" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
- const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px;--ta:${[.3,.15,.4,.2][i%4]};--tc:${['30,14,4','200,150,90','60,25,8','130,50,20'][i%4]};--wx:${-(i*211%600)}px;--wy:${-(i*131%300)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`)};
+ $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[.0,.30,.42,.18,.50,.25,.12,.38,.22][k%9]};--tc:${['200,150,90','30,14,4','60,25,8','215,165,100','25,12,4','130,50,20','200,150,90','40,20,6','150,70,30'][k%9]};--edge:url(img/edge${k%3}.webp);--wx:${-(k*173%600)}px;--wy:${-(k*89%300)}px;--sx:${20+k*37%60}%;--sy:${20+k*53%60}%" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
+ const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px;--ta:${[.3,.15,.4,.2][i%4]};--tc:${['30,14,4','200,150,90','60,25,8','130,50,20'][i%4]};--edge:url(img/edge${(i+1)%3}.webp);--wx:${-(i*211%600)}px;--wy:${-(i*131%300)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`)};
  fillDrawers();addEventListener('resize',fillDrawers);
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
