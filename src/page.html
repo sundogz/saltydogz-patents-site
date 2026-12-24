@@ -177,7 +177,8 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
  box-shadow:inset 0 0 22px rgba(15,6,0,.5),inset 0 -8px 12px -4px rgba(15,6,0,.38)}
 .pull,.rod{position:relative;z-index:1;left:auto;bottom:auto}
 /* oil-rubbed bronze hardware, worn reddish oak (matches reference cabinet) */
-.drawers{gap:14px;padding:16px;background:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak.webp) 0 0/1100px auto}
+.rail{position:absolute;left:0;right:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak.webp) 0 0/1100px auto;box-shadow:inset 0 1px 0 rgba(255,215,170,.10),inset 0 -1px 0 rgba(0,0,0,.25)}
+.drawers{gap:14px;padding:16px;background:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak-v.webp) 0 0/344px auto}
 .drawer{box-shadow:0 0 0 1px rgba(30,12,2,.75),0 0 0 3px rgba(214,160,96,.28),0 0 0 4px rgba(30,12,2,.35),inset 1px 1px 0 rgba(255,215,170,.3),inset -1px -1px 0 rgba(40,15,0,.5)}
 .plate{background:radial-gradient(circle at 5px 5px,#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
   radial-gradient(circle at calc(100% - 5px) 5px,#141210 1.4px,#8d8565 2px,#2c2920 3.2px,transparent 3.6px),
@@ -370,6 +371,12 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .home-only{} .allpage .home-only{display:none!important}
 .shop-only{display:none}.allpage .shop-only{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sheet .ink{--p:101%!important}.sheet .stamp{opacity:.9}html{scroll-behavior:auto}}
+
+/* drawer wood: tighter, stronger grain (B) with years of hand grime (Dec 24, 2026) */
+.drawer{background-image:linear-gradient(180deg,rgba(255,245,220,.10),rgba(0,0,0,0) 30%,rgba(60,30,0,.10)),url(img/oak2.webp);background-size:auto,600px auto}
+.rail{background-image:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak2.webp);background-size:auto,600px auto}
+.drawers{background-image:linear-gradient(rgba(40,15,2,.30),rgba(40,15,2,.42)),url(img/oak2-v.webp);background-size:auto,188px auto}
+.drawer::after{background:radial-gradient(ellipse 26% 20% at 50% 80%,rgba(25,10,0,0.55),transparent 72%),radial-gradient(ellipse 50% 16% at 50% 41%,rgba(25,10,0,0.33),transparent 70%),radial-gradient(ellipse 18% 22% at calc(var(--sx,30%) + 8%) calc(var(--sy,60%) - 10%),rgba(20,8,0,0.35),transparent 70%),radial-gradient(ellipse 14% 12% at calc(100% - var(--sx,30%)) 88%,rgba(20,8,0,0.315),transparent 70%),radial-gradient(ellipse 30% 10% at 30% 96%,rgba(20,8,0,0.35),transparent 70%),var(--edge,url(img/edge0.webp)) 0 0/100% 100% no-repeat,url(img/wear.webp) var(--wx,0) var(--wy,0)/800px auto,radial-gradient(ellipse 34% 26% at 50% 66%,rgba(255,215,160,.13),transparent 70%),radial-gradient(ellipse 60% 40% at var(--sx,30%) var(--sy,70%),rgba(var(--tc,40,20,5),calc(var(--ta,0) * .5)),transparent 75%),linear-gradient(rgba(var(--tc,40,20,5),var(--ta,0)),rgba(var(--tc,40,20,5),var(--ta,0)));box-shadow:inset 0 0 42px rgba(12,5,0,0.8333333333333333),inset 0 -14px 22px -4px rgba(12,5,0,0.63)}
 </style>
 </head>
 <body>
@@ -513,7 +520,10 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 /* ---- home ---- */
 if(!ALL){
  $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[.0,.30,.42,.18,.50,.25,.12,.38,.22][k%9]};--tc:${['200,150,90','30,14,4','60,25,8','215,165,100','25,12,4','130,50,20','200,150,90','40,20,6','150,70,30'][k%9]};--edge:url(img/edge${k%3}.webp);--wx:${-(k*173%600)}px;--wy:${-(k*89%300)}px;--sx:${20+k*37%60}%;--sy:${20+k*53%60}%" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'vintage')}"></i></i></a>`}).join('');
- const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px;--ta:${[.3,.15,.4,.2][i%4]};--tc:${['30,14,4','200,150,90','60,25,8','130,50,20'][i%4]};--edge:url(img/edge${(i+1)%3}.webp);--wx:${-(i*211%600)}px;--wy:${-(i*131%300)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`)};
+ const fillDrawers=()=>{const d=$('drawers');d.querySelectorAll('.blank').forEach(e=>e.remove());const n=getComputedStyle(d).gridTemplateColumns.split(' ').length,r=cats.length%n;if(r)for(let i=0;i<n-r;i++)d.insertAdjacentHTML('beforeend',`<span class="drawer blank" aria-hidden="true" style="--gx:${-(i*233%700)}px;--gy:${-(i*97%260)}px;--ta:${[.3,.15,.4,.2][i%4]};--tc:${['30,14,4','200,150,90','60,25,8','130,50,20'][i%4]};--edge:url(img/edge${(i+1)%3}.webp);--wx:${-(i*211%600)}px;--wy:${-(i*131%300)}px"><span class="plate"><span><em>&nbsp;</em>&nbsp;<small>&nbsp;</small></span></span><i class="pull"></i><i class="rod"></i></span>`);requestAnimationFrame(rails)};
+ function rails(){const d=$('drawers');d.querySelectorAll('.rail').forEach(e=>e.remove());const dr=[...d.querySelectorAll('.drawer')];if(!dr.length)return;const tops=[...new Set(dr.map(e=>e.offsetTop))].sort((a,b)=>a-b),h=dr[0].offsetHeight,cs=getComputedStyle(d),pad=parseFloat(cs.paddingTop),gap=parseFloat(cs.rowGap)||0;
+  const at=[[0,tops[0]],...tops.slice(1).map(t=>[t-gap,gap]),[tops.at(-1)+h,d.clientHeight-tops.at(-1)-h]];
+  d.insertAdjacentHTML('afterbegin',at.filter(x=>x[1]>0).map(([t,hh],k)=>`<i class="rail" aria-hidden="true" style="top:${t}px;height:${hh}px;background-position:${-(k*211%700)}px ${-(k*97%300)}px"></i>`).join(''))}
  fillDrawers();addEventListener('resize',fillDrawers);
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
