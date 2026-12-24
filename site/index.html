@@ -92,17 +92,32 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 
 /* ---------- card catalog ---------- */
 .catalog{background:#e4d6b4 url(img/body-paper.webp) center/600px auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:12px;background:linear-gradient(#5b3a22,#4a2f1b);border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 24px 50px rgba(50,30,10,.35)}
-.drawer{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 10px 9px;text-decoration:none;color:var(--ink);
- background:linear-gradient(#8a5d38,#6f4828);border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -3px 6px rgba(0,0,0,.25),0 2px 0 #3a2413;
+.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;padding:14px;border-radius:4px;
+ background:linear-gradient(rgba(25,12,4,.55),rgba(25,12,4,.7)),url(img/oak.webp) 0 0/900px auto;
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,220,170,.12),inset 0 0 22px rgba(0,0,0,.55),0 2px 0 #2a170a,0 26px 50px rgba(50,30,10,.4)}
+.drawer{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px 10px;text-decoration:none;color:var(--ink);
+ background:linear-gradient(170deg,rgba(255,230,190,.16),rgba(0,0,0,0) 45%,rgba(0,0,0,.16)),url(img/oak.webp) var(--gx,0) var(--gy,0)/900px auto;
+ border-radius:2px;
+ box-shadow:inset 1px 1px 0 rgba(255,225,180,.35),inset -1px -1px 0 rgba(0,0,0,.45),inset 0 0 0 3px rgba(0,0,0,.06),inset 3px 3px 0 rgba(255,225,180,.08),inset -3px -3px 0 rgba(0,0,0,.14),0 1px 0 rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.45);
  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .drawer:hover,.drawer:focus-visible{z-index:3}
-.drawer::before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(92deg,transparent 0 7px,rgba(0,0,0,.12) 7px 8px,transparent 8px 19px);pointer-events:none}
-.plate{position:relative;width:100%;background:linear-gradient(#d9c28c,#b99a5a);padding:4px;border-radius:2px;box-shadow:inset 0 1px 0 #f3e2b4,0 1px 2px rgba(0,0,0,.4)}
-.plate span{display:block;background:#f5efe1;padding:8px 8px 7px;text-align:center;font:15px/1.15 var(--type);min-height:46px;display:flex;flex-direction:column;justify-content:center}
+.drawer::before{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:radial-gradient(120% 80% at 30% 0%,rgba(255,240,210,.10),transparent 60%)}
+.plate{position:relative;width:84%;padding:5px 5px 6px;border-radius:1px;
+ background:linear-gradient(180deg,#f1dc9e 0%,#c9a456 18%,#a98232 50%,#d6b468 78%,#8c6a28 100%);
+ box-shadow:inset 0 1px 0 rgba(255,250,220,.8),inset 0 -1px 0 rgba(60,40,10,.6),0 1px 1px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.35)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a24e 45%,#6e5020 90%);box-shadow:0 1px 1px rgba(0,0,0,.5);z-index:1}
+.plate::before{left:-9px}.plate::after{right:-9px}
+.plate span{display:flex;flex-direction:column;justify-content:center;background:#f3ecda;
+ padding:7px 6px 6px;text-align:center;font:15px/1.15 var(--type);min-height:46px;
+ box-shadow:inset 0 3px 3px -1px rgba(60,40,10,.45),inset 0 -1px 0 rgba(255,255,255,.6)}
 .plate em{display:block;margin-bottom:4px;font:600 10px/1 var(--type);font-style:normal;color:#8e2a22;letter-spacing:.02em}
 .plate small{display:block;font:12px var(--ui);color:var(--soft);margin-top:4px}
-.pull{width:46%;height:14px;border-radius:0 0 30px 30px;background:linear-gradient(#e8d29a,#a7843f);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 3px 4px rgba(0,0,0,.45)}
+.pull{position:relative;width:44%;height:17px;border-radius:2px 2px 40px 40px/2px 2px 22px 22px;
+ background:linear-gradient(180deg,#5a3e12 0,#5a3e12 3px,#f4e2a8 4px,#d7b465 30%,#a37c2e 65%,#6e521d 100%);
+ box-shadow:inset 0 3px 3px -1px rgba(30,18,4,.9),0 1px 0 rgba(255,235,180,.25),0 3px 4px rgba(0,0,0,.55)}
+.pull::before,.pull::after{content:"";position:absolute;top:5px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0b8,#8a6a28 70%)}
+.pull::before{left:7px}.pull::after{right:7px}
 .slot{position:absolute;left:0;right:0;bottom:100%;height:150px;overflow:hidden;pointer-events:none}
 .peek{position:absolute;left:50%;bottom:0;width:58%;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -4px 14px rgba(0,0,0,.35);aspect-ratio:600/764;background-size:600% 100%}
 .drawer:hover,.drawer:focus-visible{transform:translateY(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -3px 6px rgba(0,0,0,.25),0 -2px 0 #3a2413,0 14px 18px rgba(0,0,0,.35)}
@@ -380,7 +395,7 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 
 /* ---- home ---- */
 if(!ALL){
- $('drawers').innerHTML=cats.map(c=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
+ $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
  $('decs').innerHTML=ds.map(d=>`<a class="dec" href="shop.html?d=${d}"><span>${D[d]}</span><i style="--h:${Math.max(14,Math.round(D[d]/mx*180))}"></i><b>${dl(d)}</b></a>`).join('');
