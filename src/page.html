@@ -119,9 +119,26 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .pull::before,.pull::after{content:"";position:absolute;top:5px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0b8,#8a6a28 70%)}
 .pull::before{left:7px}.pull::after{right:7px}
 .slot{position:absolute;left:0;right:0;bottom:100%;height:150px;overflow:hidden;pointer-events:none}
-.peek{position:absolute;left:50%;bottom:0;width:58%;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -4px 14px rgba(0,0,0,.35);aspect-ratio:600/764;background-size:600% 100%}
+.peek{position:absolute;left:50%;bottom:0;width:58%;transform:translate(-50%,104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:none;aspect-ratio:600/764;background-size:600% 100%}
 .drawer:hover,.drawer:focus-visible{transform:translateY(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -3px 6px rgba(0,0,0,.25),0 -2px 0 #3a2413,0 14px 18px rgba(0,0,0,.35)}
-.drawer:hover .peek,.drawer:focus-visible .peek{transform:translate(-50%,38%)}
+.drawer:hover .peek,.drawer:focus-visible .peek{transform:translate(-50%,38%);box-shadow:0 -4px 14px rgba(0,0,0,.35)}
+
+/* realism pass */
+.drawer{border:1px solid;border-color:rgba(255,220,170,.22) rgba(0,0,0,.35) rgba(0,0,0,.55) rgba(255,220,170,.14);padding-bottom:24px}
+.drawer::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:rgba(var(--tc,40,20,5),var(--ta,.0));mix-blend-mode:multiply}
+.drawer::before{background:linear-gradient(105deg,transparent 30%,rgba(255,245,225,.10) 42%,transparent 55%),radial-gradient(120% 80% at 30% 0%,rgba(255,240,210,.10),transparent 60%),linear-gradient(transparent 70%,rgba(0,0,0,.12))}
+.plate{background:linear-gradient(180deg,#e9d08f 0%,#b8913f 16%,#8f6a26 48%,#c19a4f 76%,#6f5220 100%);
+ box-shadow:inset 0 1px 0 rgba(255,245,200,.7),inset 0 -1px 0 rgba(40,25,5,.7),inset 0 0 6px rgba(60,40,10,.45),0 1px 1px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.35)}
+.plate::before,.plate::after{width:7px;height:7px;margin-top:-3.5px;
+ background:linear-gradient(135deg,transparent 44%,rgba(50,30,5,.85) 45% 58%,transparent 59%),radial-gradient(circle at 35% 35%,#f6e2a2,#b38a3c 50%,#5e4316 95%);box-shadow:0 1px 1px rgba(0,0,0,.6),0 0 0 1px rgba(40,25,5,.25)}
+.plate span{background:linear-gradient(rgba(246,240,224,.82),rgba(240,232,212,.82)),url(img/body-paper.webp) center/260px auto;
+ box-shadow:inset 0 4px 4px -2px rgba(50,30,8,.55),inset 0 0 10px rgba(120,90,40,.18)}
+.plate span{color:#2b2620;text-shadow:0 0 .4px rgba(30,25,20,.8)}
+.plate small{color:#6b6253}
+.pull{background:linear-gradient(180deg,#3e2a0a 0,#3e2a0a 3px,#eed79a 4px,#c9a253 28%,#8e6a26 62%,#5a4216 100%);
+ box-shadow:inset 0 4px 4px -1px rgba(20,10,0,.95),0 1px 0 rgba(255,235,180,.2),0 4px 5px rgba(0,0,0,.6)}
+.rod{position:absolute;bottom:4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fbecb6,#b58c3e 45%,#5a3f12 90%);box-shadow:0 1px 2px rgba(0,0,0,.7),0 0 0 2px rgba(0,0,0,.18)}
 .drawer:hover .plate,.drawer:focus-visible .plate{z-index:2}
 
 /* ---------- decade ribbon ---------- */
@@ -395,7 +412,7 @@ function card(p,i,view){const k=view||p.lead;return `<article class="card" data-
 
 /* ---- home ---- */
 if(!ALL){
- $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
+ $('drawers').innerHTML=cats.map((c,k)=>{const p=P.find(x=>x.id===COVER[c])||P.find(x=>x.c===c&&x.o!='w');return `<a class="drawer" style="--gx:${-(k*137%700)}px;--gy:${-(k*61%260)}px;--ta:${[0,.08,.14,.04,.18,.1,0,.12][k%8]};--tc:${k%3?'60,30,10':'90,60,30'}" href="shop.html?c=${encodeURIComponent(c)}"><span class="plate"><span><em>${DD[c]||""}</em>${esc(c)}<small>${cnt[c]} prints</small></span></span><i class="pull"></i><i class="rod"></i><i class="slot"><i class="peek" style="${spr(p,'blue')}"></i></i></a>`}).join('');
  const D={};P.forEach(p=>D[dk(p)]=(D[dk(p)]||0)+1);const ds=Object.keys(D).map(Number).sort();const mx=Math.max(...Object.values(D));
  $('decs').style.setProperty('--n',ds.length);
  $('decs').innerHTML=ds.map(d=>`<a class="dec" href="shop.html?d=${d}"><span>${D[d]}</span><i style="--h:${Math.max(14,Math.round(D[d]/mx*180))}"></i><b>${dl(d)}</b></a>`).join('');
