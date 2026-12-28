@@ -53,3 +53,6 @@ shoppers about it: keep the two in step. No ads run for this store yet.
 
 **Contact email:** dave@saltydogzmaps.com, at the bottom of every page and on `/privacy` (Dave said yes Dec 28, 2026). It can become a
 hello@saltydogzpatents.com address later: change `src/page.html` and `src/build_prints.py`.
+
+**Returns** (Dave approved the wording Dec 28, 2026): `/returns`, made by `build_prints.py`. Damaged or wrong prints are replaced free with a
+photo by email within 21 days of delivery (Printful's own limit is 30); no other returns. Same policy as Salty Pour and Posters.

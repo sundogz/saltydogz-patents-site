@@ -54,7 +54,7 @@ h1{font-size:clamp(38px,5vw,60px)}.facts{font:14px/1.7 var(--type);color:var(--s
 .grid img{width:100%;height:auto;display:block;margin-bottom:6px;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
 .list h2{font-size:30px;margin:34px 0 10px}.list ul{columns:3 220px;padding:0;list-style:none;margin:0}.list li{margin:0 0 4px}
 footer{border-top:1px solid var(--rule);text-align:center;padding:24px;font-size:14px;color:var(--soft)}
-@media(max-width:760px){.pr{grid-template-columns:1fr;gap:24px}.top nav a{margin-left:10px}.mark b{font-size:17px}}"""
+@media(max-width:760px){.pr{grid-template-columns:1fr;gap:24px}.top nav a{display:block;margin:0;padding:5px 0;text-align:right;white-space:nowrap;line-height:1.3}.mark b{font-size:17px}}"""
 COLORS = {'black': '#1a1a1a', 'blue': '#1d4470', 'green': '#1f5a48', 'red': '#7a1e22', 'purple': '#4f2565', 'vintage': '#cdb98f'}
 
 def shell(title, desc, canon, body, img='', ld=None):
@@ -71,7 +71,7 @@ def shell(title, desc, canon, body, img='', ld=None):
 <div class="ann">Vintage patent prints, made to order. Free US shipping on orders of $35 or more.</div>
 <header class="top"><div><a class="mark" href="/"><img src="/img/pete.png" alt="" width="122" height="118"><b>SALTY DOGZ PATENT CO.</b></a>
 <nav><a href="/shop">Shop all prints</a><a href="/prints/">Every print</a></nav></div></header>
-<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Questions? <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
+<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Questions? <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/returns">Returns</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
 
 by_cat = {}
 for p in P: by_cat.setdefault(p['c'], []).append(p)
@@ -108,6 +108,11 @@ body = f"""<h1>Every patent print</h1><p class="small">{len(P):,} vintage U.S. p
 <div class="list">""" + ''.join(f"""<h2 id="{e(c)}">{e(c)}</h2><ul>{''.join(f'<li><a href="/prints/{q["id"]}">{e(q["t"])}</a> <span class="small">({e(year(q))})</span></li>' for q in sorted(by_cat[c], key=lambda q: q['t']))}</ul>""" for c in cats) + "</div>"
 open(os.path.join(SITE, 'prints', 'index.html'), 'w').write(shell(f"Every patent print ({len(P):,}) | Salty Dogz Patent Co.",
     f"All {len(P):,} vintage U.S. patent drawing prints from Salty Dogz Patent Co., sorted by category.", f"{SHOP}/prints/", body, '/img/sax-og.webp'))
+
+# returns page (linked at the bottom of every page)
+open(os.path.join(SITE, 'returns.html'), 'w').write(shell('Returns | Salty Dogz Patent Co.', 'Damaged or wrong prints are replaced free. How returns work at Salty Dogz Patent Co.', f'{SHOP}/returns',
+    """<div style="max-width:680px"><h1>Returns</h1><p><b>Damaged or wrong print?</b> We’ll replace it free. Email a photo to <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> within 21 days of delivery.</p>
+<p><b>Other returns:</b> Every print is made to order, so we don’t take returns for other reasons. Not sure about a size or color? Write to us before you order.</p></div>"""))
 
 # privacy page (linked at the bottom of every page)
 open(os.path.join(SITE, 'privacy.html'), 'w').write(shell('Privacy | Salty Dogz Patent Co.', 'What Salty Dogz Patent Co. does with your information.', f'{SHOP}/privacy',
