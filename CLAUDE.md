@@ -56,3 +56,6 @@ hello@saltydogzpatents.com address later: change `src/page.html` and `src/build_
 
 **Returns** (Dave approved the wording Dec 28, 2026): `/returns`, made by `build_prints.py`. Damaged or wrong prints are replaced free with a
 photo by email within 21 days of delivery (Printful's own limit is 30); no other returns. Same policy as Salty Pour and Posters.
+
+**Delivery wording** (Dave said yes Dec 28, 2026): "most orders arrive in 1 to 2 weeks", in the product window and on every print page. The order
+email from the checkout robot says most orders ship in 3 to 5 business days, which fits.

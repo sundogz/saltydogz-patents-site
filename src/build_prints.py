@@ -98,7 +98,7 @@ for p in P:
 <div class="small">Comes in six colors:</div><div class="cols">{''.join(f'<span title="{CN[c]}" style="background:{COLORS[c]}"></span>' for c in CK)}</div>
 <div class="price">From ${LOW}</div><div class="small">8×10 to 24×36. Unframed, framed (black, white or red oak), wood hanger or metal.</div>
 <a class="btn" href="/shop?p={e(p['id'])}">Choose size and frame</a>
-<p class="small">Matte, gallery-quality paper. Made to order and shipped from the US. Free US shipping on orders of $35 or more.</p></div></div>
+<p class="small">Matte, gallery-quality paper. Made to order and shipped from the US. Most orders arrive in 1 to 2 weeks. Free US shipping on orders of $35 or more.</p></div></div>
 <section class="more"><h2>More {e(p['c'])} prints</h2><div class="grid">{''.join(f'<a href="/prints/{q["id"]}"><img src="/img/one/{q["id"]}.jpg" alt="" width="{764 if q.get('o')=='w' else 600}" height="{600 if q.get('o')=='w' else 764}" loading="lazy">{e(q["t"])}</a>' for q in rel)}</div></section>"""
     open(os.path.join(SITE, 'prints', p['id'] + '.html'), 'w').write(shell(title, desc, canon, body, img, ld))
 

@@ -670,7 +670,7 @@ function openP(id,pick){
   <div class="sw">${sw(c0||p.lead)}</div>
   <div class="row"><label class="sr" for="pdsz">Size</label><select id="pdsz">${SZ.map(s=>`<option value="${s[2]}">${wd?s[0].split('×').reverse().join('×'):s[0]}</option>`).join('')}</select><label class="sr" for="pdfin">Finish</label><select id="pdfin"></select></div>
   <p class="meta" id="pdcapw">Preview: <span id="pdcap"></span></p><div class="row buy"><span class="price" id="pdpr"></span><button class="add">Add to cart</button></div>
-  <p class="meta">Matte, gallery-quality paper. Frames have a clear front and arrive ready to hang. Free US shipping on orders of $35 or more.</p>
+  <p class="meta">Matte, gallery-quality paper. Frames have a clear front and arrive ready to hang. Made to order: most orders arrive in 1 to 2 weeks. Free US shipping on orders of $35 or more.</p>
   ${ix>-1&&nav.length>1?`<div class="nav2"><button data-step="-1">‹ ${esc(nav[(ix-1+nav.length)%nav.length].t)}</button><button data-step="1">${esc(nav[(ix+1)%nav.length].t)} ›</button></div>`:''}</div></div>`;
  if(!d.open)d.showModal();fillFin();gzoom(false);gshow(c0||(p.w?'wall':p.lead),true);const u=new URL(location.href);u.searchParams.set('p',p.id);history.replaceState(null,'',u);document.title=p.t+' Patent Print | Salty Dogz Patent Co.';
 }
