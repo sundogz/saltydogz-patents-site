@@ -19,7 +19,7 @@ website**. Payment, print files and Printful orders are handled by the `salty-pa
 | File | What it is |
 |---|---|
 | `site/index.html` | Home page. All products are in `const P=[...]` |
-| `site/shop.html` | Same file; it shows the Shop all page when opened as shop.html. Keep the two identical |
+| `site/shop.html` | Same file; it shows the Shop all page when opened as /shop. Keep the two identical except the `canonical` line (each page's own address, for Google; `src/build.py` fills it in). Link to `/shop` and `/`, never `shop.html` or `index.html` |
 | `site/img/s/<id>.webp` | Each print in 6 colors side by side (black, blue, green, red, purple, vintage) |
 | `site/img/w/<n>.webp` | Brick-wall pictures, 12 prints per file. `p.w = [file, slot]` |
 | `site/img/rooms/` | The 4 "On the wall" room pictures |
