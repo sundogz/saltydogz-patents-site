@@ -71,7 +71,7 @@ def shell(title, desc, canon, body, img='', ld=None):
 <div class="ann">Vintage patent prints, made to order. Free US shipping on orders of $35 or more.</div>
 <header class="top"><div><a class="mark" href="/"><img src="/img/pete.png" alt="" width="122" height="118"><b>SALTY DOGZ PATENT CO.</b></a>
 <nav><a href="/shop">Shop all prints</a><a href="/prints/">Every print</a></nav></div></header>
-<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
+<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Questions? <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
 
 by_cat = {}
 for p in P: by_cat.setdefault(p['c'], []).append(p)
@@ -112,7 +112,8 @@ open(os.path.join(SITE, 'prints', 'index.html'), 'w').write(shell(f"Every patent
 # privacy page (linked at the bottom of every page)
 open(os.path.join(SITE, 'privacy.html'), 'w').write(shell('Privacy | Salty Dogz Patent Co.', 'What Salty Dogz Patent Co. does with your information.', f'{SHOP}/privacy',
     """<div style="max-width:680px"><h1>Privacy</h1><p>We use your name, email and address to make and deliver your order. Stripe handles payment, and we never see your full card number. Printful prints and ships it, so they get your name and address.</p>
-<p>This site also uses Meta’s pixel, which tells Facebook and Instagram about visits, carts and orders here so we can see if our ads work. If your browser sends a Global Privacy Control signal, we turn it off.</p></div>"""))
+<p>This site also uses Meta’s pixel, which tells Facebook and Instagram about visits, carts and orders here so we can see if our ads work. If your browser sends a Global Privacy Control signal, we turn it off.</p>
+<p>Questions? Write to <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a>.</p></div>"""))
 
 # 3) sitemap + robots
 today = datetime.date.today().isoformat()

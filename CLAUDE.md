@@ -50,3 +50,6 @@ Added Dec 28, 2026 (Dave said go). `site/px.js` holds the Meta pixel 14905866799
 sites. Every page loads it, print pages included. It reports page views, AddToCart, InitiateCheckout and Purchase, only on
 saltydogzpatents.com, never for robots, and it is off for Global Privacy Control. `/privacy` (made by `build_prints.py`) tells
 shoppers about it: keep the two in step. No ads run for this store yet.
+
+**Contact email:** dave@saltydogzmaps.com, at the bottom of every page and on `/privacy` (Dave said yes Dec 28, 2026). It can become a
+hello@saltydogzpatents.com address later: change `src/page.html` and `src/build_prints.py`.
