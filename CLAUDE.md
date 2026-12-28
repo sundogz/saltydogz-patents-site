@@ -59,3 +59,5 @@ photo by email within 21 days of delivery (Printful's own limit is 30); no other
 
 **Delivery wording** (Dave said yes Dec 28, 2026): "most orders arrive in 1 to 2 weeks", in the product window and on every print page. The order
 email from the checkout robot says most orders ship in 3 to 5 business days, which fits.
+
+**Shopping list** (Dave said yes, Dec 28, 2026): `site/feed.xml` lists every print for Google Shopping's free listings, Pinterest and Facebook. Made by `src/build_prints.py` with `src/feed.py`; opens at 8x10, $25, $5.95 shipping. The price, size and shipping there and in each print page's hidden product data must match what the page shows first, or Google turns the print down. The hidden data uses one `Offer`, never `AggregateOffer`: a price range is not allowed in Google's shopping listings. The footers link the Salty stores to each other.

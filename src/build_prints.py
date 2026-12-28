@@ -11,6 +11,7 @@ Rules: no Etsy star rating anywhere, no street address (Morehead City, NC is fin
 """
 import json, os, html, datetime
 from PIL import Image
+from feed import write, offer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
@@ -71,7 +72,7 @@ def shell(title, desc, canon, body, img='', ld=None):
 <div class="ann">Vintage patent prints, made to order. Free US shipping on orders of $35 or more.</div>
 <header class="top"><div><a class="mark" href="/"><img src="/img/pete.png" alt="" width="122" height="118"><b>SALTY DOGZ PATENT CO.</b></a>
 <nav><a href="/shop">Shop all prints</a><a href="/prints/">Every print</a></nav></div></header>
-<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Questions? <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/returns">Returns</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
+<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Questions? <a href="mailto:dave@saltydogzmaps.com">dave@saltydogzmaps.com</a> · Also from us: <a href="https://saltydogzmaps.com">custom maps</a>, <a href="https://saltypour.com">cocktail prints</a> and <a href="https://saltydogzposters.com">space and zodiac art</a> · <a href="/returns">Returns</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
 
 by_cat = {}
 for p in P: by_cat.setdefault(p['c'], []).append(p)
@@ -90,8 +91,7 @@ for p in P:
     k = sum(map(ord, p['id'])) % max(1, len(rel)); rel = (rel[k:] + rel[:k])[:6]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f"{p['t']} Patent Print", "image": [SHOP + img],
           "description": p.get('d') or '', "sku": p['id'], "category": p['c'], "brand": {"@type": "Brand", "name": "Salty Dogz Patent Co."},
-          "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{LOW}.00", "highPrice": f"{HIGH}.00",
-                     "availability": "https://schema.org/InStock", "url": canon}}
+          "size": "8 x 10 in", "offers": offer(LOW, canon, 5.95)}
     body = f"""<div class="crumb"><a href="/prints/">Every print</a> › <a href="/prints/#{e(p['c'])}">{e(p['c'])}</a> › {e(p['t'])}</div>
 <div class="pr"><div class="pic"><img src="{img}" alt="{e(p.get('alt') or p['t'] + ' patent drawing print')}" width="{764 if p.get('o')=='w' else 600}" height="{600 if p.get('o')=='w' else 764}"></div>
 <div><h1>{e(p['t'])}</h1><div class="facts">{'<br>'.join(facts)}</div><p>{e(p.get('d'))}</p>
@@ -127,3 +127,7 @@ open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding
     + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(SITE, 'robots.txt'), 'w').write(f"User-agent: *\nAllow: /\n\nSitemap: {SHOP}/sitemap.xml\n")
 print('pages', len(P), 'sitemap urls', len(urls))
+
+# 4) the product list for Google Shopping, Pinterest and Facebook
+write(os.path.join(SITE, 'feed.xml'), 'Salty Dogz Patent Co.', SHOP + '/', [dict(id=p['id'], title=f"{p['t']} Patent Print, 8 x 10, Vintage {year(p)} Drawing Wall Art", description=p.get('d') or p['t'],
+    link=f"{SHOP}/prints/{p['id']}", image=f"{SHOP}/img/one/{p['id']}.jpg", price=LOW, size='8 x 10', type='Patent Prints > ' + p['c']) for p in P], 5.95)
