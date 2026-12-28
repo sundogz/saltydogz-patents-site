@@ -67,11 +67,11 @@ def shell(title, desc, canon, body, img='', ld=None):
 {f'<meta property="product:price:amount" content="{LOW}.00"><meta property="product:price:currency" content="USD"><meta property="og:availability" content="instock">' if ld else ''}
 <link rel="icon" href="/img/pete.png"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
-<style>{CSS}</style>{f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''}</head><body>
+<style>{CSS}</style>{f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''}<script src="/px.js"></script></head><body>
 <div class="ann">Vintage patent prints, made to order. Free US shipping on orders of $35 or more.</div>
 <header class="top"><div><a class="mark" href="/"><img src="/img/pete.png" alt="" width="122" height="118"><b>SALTY DOGZ PATENT CO.</b></a>
 <nav><a href="/shop">Shop all prints</a><a href="/prints/">Every print</a></nav></div></header>
-<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a></footer></body></html>"""
+<main>{body}</main><footer>Salty Dogz Patent Co. · Morehead City, NC · Also from us: <a href="https://saltydogzmaps.com">custom maps by Salty Dogz Map Company</a> · <a href="/privacy">Privacy</a></footer></body></html>"""
 
 by_cat = {}
 for p in P: by_cat.setdefault(p['c'], []).append(p)
@@ -108,6 +108,11 @@ body = f"""<h1>Every patent print</h1><p class="small">{len(P):,} vintage U.S. p
 <div class="list">""" + ''.join(f"""<h2 id="{e(c)}">{e(c)}</h2><ul>{''.join(f'<li><a href="/prints/{q["id"]}">{e(q["t"])}</a> <span class="small">({e(year(q))})</span></li>' for q in sorted(by_cat[c], key=lambda q: q['t']))}</ul>""" for c in cats) + "</div>"
 open(os.path.join(SITE, 'prints', 'index.html'), 'w').write(shell(f"Every patent print ({len(P):,}) | Salty Dogz Patent Co.",
     f"All {len(P):,} vintage U.S. patent drawing prints from Salty Dogz Patent Co., sorted by category.", f"{SHOP}/prints/", body, '/img/sax-og.webp'))
+
+# privacy page (linked at the bottom of every page)
+open(os.path.join(SITE, 'privacy.html'), 'w').write(shell('Privacy | Salty Dogz Patent Co.', 'What Salty Dogz Patent Co. does with your information.', f'{SHOP}/privacy',
+    """<div style="max-width:680px"><h1>Privacy</h1><p>We use your name, email and address to make and deliver your order. Stripe handles payment, and we never see your full card number. Printful prints and ships it, so they get your name and address.</p>
+<p>This site also uses Meta’s pixel, which tells Facebook and Instagram about visits, carts and orders here so we can see if our ads work. If your browser sends a Global Privacy Control signal, we turn it off.</p></div>"""))
 
 # 3) sitemap + robots
 today = datetime.date.today().isoformat()

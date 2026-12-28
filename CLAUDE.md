@@ -43,3 +43,10 @@ Test first (`python3 -m http.server 8124 --directory site`), show Dave, get a cl
 If something breaks, `git revert` on `main` and push, and tell Dave.
 
 After adding prints: rebuild the shop page, then run `python3 src/build_prints.py` so each new print gets its page and the sitemap is updated.
+
+## Facebook tracking
+
+Added Dec 28, 2026 (Dave said go). `site/px.js` holds the Meta pixel 1490586679929194, shared with the maps and Salty Pour
+sites. Every page loads it, print pages included. It reports page views, AddToCart, InitiateCheckout and Purchase, only on
+saltydogzpatents.com, never for robots, and it is off for Global Privacy Control. `/privacy` (made by `build_prints.py`) tells
+shoppers about it: keep the two in step. No ads run for this store yet.
