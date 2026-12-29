@@ -489,7 +489,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 const P=/*__P__*/;
 const SZ=[["8×10",25,"8x10"],["11×14",35,"11x14"],["16×20",45,"16x20"],["18×24",55,"18x24"],["24×36",65,"24x36"]];
 // finishes and what each adds, in dollars. The checkout robot has the same numbers in cents: change both together
-const FA={"8x10":40,"11x14":50,"16x20":60,"18x24":60,"24x36":90},HA={"16x20":20,"24x36":25};
+const FA={"8x10":40,"11x14":50,"16x20":60,"18x24":60,"24x36":110},HA={"16x20":20,"24x36":25};
 const FIN=[["","Unframed print",null],["black","Framed, black",FA],["white","Framed, white",FA],["oak","Framed, red oak",FA],["hoak","Wood hanger, oak",HA],["hwhite","Wood hanger, white",HA],["metal","Metal print",{"8x10":75,"11x14":100,"16x20":140,"24x36":290}]];
 const CHECKOUT="https://salty-patents-checkout.dave-186.workers.dev";
 const price=(z,fr)=>SZ.find(s=>s[2]===z)[1]+(fr?FIN.find(f=>f[0]===fr)[2][z]:0);
